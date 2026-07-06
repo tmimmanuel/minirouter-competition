@@ -58,7 +58,7 @@ const sections = [
   },
   {
     title: '5. Winners',
-    body: 'Winners are determined by the highest macro-average accuracy. In case of a tie, the submission with fewer head parameters wins. Prizes distributed within 30 days of competition close.',
+    body: 'The winner is determined by the highest macro-average accuracy. In case of a tie, the submission with fewer head parameters wins. The winning submission receives all SN74 MiniRouter repo emissions. Prizes distributed within 30 days of competition close.',
   },
   {
     title: '6. Submission Deadline',

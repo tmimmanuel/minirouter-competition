@@ -3,24 +3,10 @@ import { motion } from 'framer-motion'
 const prizes = [
   {
     place: '1st',
-    amount: '$500',
-    desc: 'Top accuracy on the held-out benchmark suite',
+    amount: 'All',
+    desc: 'The winner receives all SN74 MiniRouter repo emissions.',
     color: 'text-gold',
     border: 'border-gold/30',
-  },
-  {
-    place: '2nd',
-    amount: '$250',
-    desc: 'Runner-up with strongest generalization',
-    color: 'text-silver',
-    border: 'border-silver/30',
-  },
-  {
-    place: '3rd',
-    amount: '$100',
-    desc: 'Most creative architecture or training approach',
-    color: 'text-bronze',
-    border: 'border-bronze/30',
   },
 ]
 
@@ -38,12 +24,12 @@ export default function PrizesSection() {
           <p className="section-kicker">Awards</p>
           <h2 className="section-title mt-3">Prizes</h2>
           <p className="section-copy mt-4">
-            The leaderboard is ranked by macro-average accuracy. Fewer parameters break
-            ties, so compact heads still matter.
+            The leaderboard is ranked by macro-average accuracy. The top submission wins
+            all SN74 MiniRouter repo emissions.
           </p>
         </motion.div>
 
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
+        <div className="mt-10 grid gap-4 md:grid-cols-1">
           {prizes.map((p, i) => (
             <motion.div
               key={p.place}
