@@ -7,13 +7,14 @@ const steps = [
     content: (
       <>
         <p className="text-text-dim">
-          Create a dedicated branch using the required prefix and keep your submission
-          isolated there.
+          Create a dedicated branch named{' '}
+          <code className="text-accent">sn74-&lt;your-github-username&gt;</code>, for
+          example <code className="text-accent">sn74-tmimmanuel</code>.
         </p>
         <pre className="mt-4 overflow-x-auto rounded-2xl border border-white/8 bg-surface-900/80 p-4 text-sm font-mono text-text">
           <code>{`git checkout main
 git pull upstream main
-git checkout -b sn74-your-name`}</code>
+git checkout -b sn74-your-github-username`}</code>
         </pre>
       </>
     ),
@@ -55,16 +56,15 @@ submissions/final_model/
     content: (
       <div className="space-y-4">
         <p className="text-text-dim">
-          Push your branch to your fork and open a pull request from that branch to the
-          upstream repo, or to the assigned integration branch if the competition server
-          requires one.
+          Push your branch and open a pull request from it. The maintainer bot will
+          automatically check the PR and run evaluation.
         </p>
         <div className="grid gap-3 sm:grid-cols-2">
           {[
-            'Include best_theta.npy in the PR',
-            'Keep summary.json with the run',
-            'Add history.json and eval.json if available',
-            'Use a clear branch name and PR title',
+            'Use the sn74-<github-username> branch prefix',
+            'Include best_theta.npy and metadata in the PR',
+            'Let the maintainer bot trigger evaluation',
+            'Keep the PR title and description clear',
           ].map((item) => (
             <div key={item} className="rounded-2xl border border-white/8 bg-white/4 p-4 text-sm text-text">
               {item}
@@ -81,7 +81,7 @@ export default function Submit() {
     <>
       <PageHeader
         title="Submit Your Entry"
-        subtitle="Work in a dedicated branch, include the trained model bundle, and submit it through a pull request."
+        subtitle="Use a sn74-<github-username> branch, include the trained model bundle, and submit it through a pull request."
       />
       <section className="section-band pt-0">
         <div className="section-shell">
