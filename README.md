@@ -19,12 +19,6 @@ npm run build
 
 The app is configured for GitHub Pages with a relative Vite base and a hash-based router, so it can be hosted from the repository Pages URL without extra rewrites.
 
-Deployment is handled by the GitHub Actions workflow in `.github/workflows/pages.yml`. To publish:
+Publishing is handled by the `gh-pages` branch. Run `npm run deploy` to build the site and push the static output to that branch.
 
-1. Enable GitHub Pages for the repository.
-2. Set the source to GitHub Actions.
-3. Push changes to `main`.
-
-The build output is static and includes the `.nojekyll` marker so Pages serves the generated assets directly.
-
-If you prefer a manual publish flow, run `npm run deploy` after configuring GitHub credentials for the repo.
+The build output includes a `.nojekyll` marker so GitHub Pages serves the generated assets directly.
