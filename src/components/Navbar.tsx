@@ -22,7 +22,7 @@ export default function Navbar() {
       <div className="section-shell h-16 flex items-center justify-between gap-4">
         <Link to="/" className="flex items-center gap-3">
           <img
-            src="https://raw.githubusercontent.com/mini-router/mini-router.github.io/gh-pages/mini-router.jpg"
+            src="/mini-router.jpg"
             alt="MiniRouter logo"
             className="h-9 w-9 rounded-xl border border-white/10 bg-white/5 object-cover"
           />
