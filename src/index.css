@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface-900: #07080e;
+  --color-surface-800: #0b0d14;
+  --color-surface-700: #12141e;
+  --color-surface-600: #1a1d2e;
+  --color-surface-500: #262a3e;
+  --color-accent: #6c5ce7;
+  --color-accent-light: #8b7cf0;
+  --color-accent-glow: rgba(108, 92, 231, 0.25);
+  --color-gold: #ffd700;
+  --color-silver: #c0c0c0;
+  --color-bronze: #cd7f32;
+  --color-green: #00d68f;
+  --color-text: #e8eaf0;
+  --color-text-dim: #888ca8;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-surface-800 text-text font-sans antialiased;
+  }
+}
+
+@utility glass {
+  background: rgba(18, 20, 30, 0.7);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(38, 42, 62, 0.5);
+}
+
+@utility glass-strong {
+  background: rgba(11, 13, 20, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--color-surface-500);
+}
+
+@utility gradient-text {
+  background: linear-gradient(135deg, #e8eaf0 0%, var(--color-accent-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@utility gradient-accent {
+  background: linear-gradient(135deg, var(--color-accent), #a78bfa);
+}
+
+@utility glow-accent {
+  box-shadow: 0 0 30px var(--color-accent-glow);
+}
+
+@utility glow-accent-lg {
+  box-shadow: 0 0 60px var(--color-accent-glow);
+}

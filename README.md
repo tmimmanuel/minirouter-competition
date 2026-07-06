@@ -1,38 +1,32 @@
-# MiniRouter Optimization Challenge
+# React + TypeScript + Vite
 
-Evolve the world's smallest routing head. Beat the baseline. Win the pool.
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-The **MiniRouter** is a ~10K-parameter neural head that decides *which* LLM to call and in *what role* — Thinker, Worker, or Verifier. This competition challenges you to design a better head.
+Currently, two official plugins are available:
 
-[View the competition site →](https://tmimmanuel.github.io/minirouter-competition)
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Competition Details
+## React Compiler
 
-- **Task:** Optimize the routing head of MiniRouter (TRINITY coordinator)
-- **Encoder:** Frozen 0.6B model producing 1024-dim hidden states
-- **Training:** Separable CMA-ES (evolution strategy)
-- **Evaluation:** Macro-average accuracy across GSM8K, MMLU, MATH, HumanEval, BBH
-- **Prize Pool:** $850 (1st: $500, 2nd: $250, 3rd: $100)
-- **Deadline:** September 1, 2026
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Structure
+## Expanding the Oxlint configuration
 
+If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+
+```json
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "options": {
+    "typeAware": true
+  },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  }
+}
 ```
-├── index.html          # Landing page
-├── leaderboard.html    # Full leaderboard
-├── rules.html          # Competition rules
-├── submit.html         # Submission instructions
-├── css/
-│   └── style.css       # Styles
-└── js/
-    ├── leaderboard.js  # Leaderboard rendering
-    └── upload.js       # File upload handling
-```
 
-## Development
-
-Just open any `.html` file in a browser. No build step needed.
-
-## License
-
-MIT
+See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
