@@ -1,11 +1,12 @@
 import { motion, type Variants } from 'framer-motion'
 import { Link } from 'react-router-dom'
+import { LEADERBOARD_DATA } from '../data/leaderboard'
 
 const metrics = [
-  { value: '10K', label: 'Parameters' },
-  { value: '3', label: 'LLM Slots' },
-  { value: '5', label: 'Turns' },
-  { value: '∞', label: 'Possibilities' },
+  { value: '10K', label: 'Head parameters' },
+  { value: '3', label: 'LLM slots' },
+  { value: '5', label: 'Benchmarks' },
+  { value: '120', label: 'Eval questions' },
 ]
 
 const containerVariants: Variants = {
@@ -22,66 +23,108 @@ const itemVariants: Variants = {
 }
 
 export default function Hero() {
+  const topEntries = LEADERBOARD_DATA.slice(0, 3)
+
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden pt-16">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_600px_400px_at_50%_0%,var(--color-accent-glow),transparent)] pointer-events-none" />
+    <section className="section-band pt-28 md:pt-32">
+      <div className="section-shell">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(340px,0.8fr)] lg:items-start">
+          <motion.div
+            className="space-y-7"
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+          >
+            <motion.div className="flex flex-wrap items-center gap-3" variants={itemVariants}>
+              <span className="ui-chip">2026 competition</span>
+              <span className="meta-label">Frozen encoder, 3-model pool, 120-question evaluation</span>
+            </motion.div>
 
-      <motion.div
-        className="relative z-10 max-w-4xl mx-auto px-6 text-center"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-      >
-        <motion.h1
-          className="text-5xl md:text-7xl font-extrabold leading-[1.1] tracking-tight mb-6"
-          variants={itemVariants}
-        >
-          MiniRouter
-          <br />
-          <span className="gradient-text">Optimization Challenge</span>
-        </motion.h1>
+            <motion.div className="space-y-4" variants={itemVariants}>
+              <h1 className="max-w-4xl text-5xl font-semibold leading-[1.02] tracking-tight md:text-6xl lg:text-7xl">
+                MiniRouter
+                <span className="gradient-text block">Optimization Challenge</span>
+              </h1>
+              <p className="section-copy max-w-2xl">
+                Improve the routing head that selects the right model and role for each
+                query. The benchmark is fixed; the only variable is the quality of the
+                head you design and train.
+              </p>
+            </motion.div>
 
-        <motion.p
-          className="text-lg md:text-xl text-text-dim max-w-xl mx-auto mb-12"
-          variants={itemVariants}
-        >
-          Evolve the world's smallest routing head. Beat the baseline. Win the pool.
-        </motion.p>
+            <motion.div className="flex flex-wrap gap-3" variants={itemVariants}>
+              <Link to="/rules" className="button-primary">
+                Read the rules
+              </Link>
+              <Link to="/leaderboard" className="button-secondary">
+                View leaderboard
+              </Link>
+            </motion.div>
 
-        <motion.div
-          className="flex justify-center gap-10 md:gap-16 mb-12 flex-wrap"
-          variants={itemVariants}
-        >
-          {metrics.map((m) => (
-            <div key={m.label} className="text-center">
-              <span className="block text-3xl md:text-4xl font-bold text-accent">
-                {m.value}
-              </span>
-              <span className="block text-xs text-text-dim uppercase tracking-widest mt-1">
-                {m.label}
-              </span>
+            <motion.div
+              className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4"
+              variants={itemVariants}
+            >
+              {metrics.map((metric) => (
+                <div key={metric.label} className="stat-card">
+                  <span className="block text-3xl font-semibold text-text">{metric.value}</span>
+                  <span className="mt-2 block text-sm text-text-dim">{metric.label}</span>
+                </div>
+              ))}
+            </motion.div>
+          </motion.div>
+
+          <motion.aside
+            className="panel p-6 lg:p-7"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: 'easeOut', delay: 0.15 }}
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="meta-label">Competition snapshot</p>
+                <h2 className="mt-2 text-xl font-semibold text-text">Current leaderboard</h2>
+              </div>
+              <span className="ui-chip">Updated June 2026</span>
             </div>
-          ))}
-        </motion.div>
 
-        <motion.div
-          className="flex justify-center gap-4 flex-wrap"
-          variants={itemVariants}
-        >
-          <Link
-            to="/rules"
-            className="inline-block px-8 py-3 rounded-xl bg-accent text-white font-semibold text-sm glow-accent hover:brightness-110 transition-all duration-200"
-          >
-            Get Started
-          </Link>
-          <Link
-            to="/leaderboard"
-            className="inline-block px-8 py-3 rounded-xl glass text-text font-semibold text-sm hover:bg-surface-600 transition-all duration-200"
-          >
-            View Leaderboard
-          </Link>
-        </motion.div>
-      </motion.div>
+            <div className="mt-6 divide-y divide-white/8">
+              {topEntries.map((entry) => (
+                <div key={entry.rank} className="flex items-center justify-between py-4">
+                  <div>
+                    <div className="flex items-center gap-3">
+                      <span className={`rank-badge ${entry.rank === 1 ? 'bg-gold/15 text-gold' : entry.rank === 2 ? 'bg-silver/15 text-silver' : 'bg-bronze/15 text-bronze'}`}>
+                        {entry.rank}
+                      </span>
+                      <span className="font-medium text-text">{entry.team}</span>
+                    </div>
+                    <div className="mt-1 text-sm text-text-dim">Macro-average score</div>
+                  </div>
+                  <div className="text-right">
+                    <div className="text-lg font-semibold text-text font-mono">
+                      {(entry.accuracy * 100).toFixed(1)}%
+                    </div>
+                    <div className="text-sm text-text-dim">accuracy</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="divider-line my-6" />
+
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="rounded-xl border border-white/8 bg-white/4 p-4">
+                <div className="meta-label">Submission package</div>
+                <div className="mt-2 text-sm text-text">Weights, config, results, report</div>
+              </div>
+              <div className="rounded-xl border border-white/8 bg-white/4 p-4">
+                <div className="meta-label">Evaluation</div>
+                <div className="mt-2 text-sm text-text">GSM8K, MMLU, MATH, HumanEval, BBH</div>
+              </div>
+            </div>
+          </motion.aside>
+        </div>
+      </div>
     </section>
   )
 }

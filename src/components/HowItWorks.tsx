@@ -1,41 +1,64 @@
 import { motion } from 'framer-motion'
 
 const steps = [
-  { num: '01', title: 'Fork the Repo', desc: 'Clone the minirouter repo and set up your environment with GPU + Fireworks API key.' },
-  { num: '02', title: 'Design Your Head', desc: 'Modify the routing head architecture, training hyperparameters, or both.' },
-  { num: '03', title: 'Train & Evaluate', desc: 'Run sep-CMA-ES on your head. Measure accuracy on the 120-question held-out set.' },
-  { num: '04', title: 'Submit', desc: 'Push your weights and results. We run a standardized eval and update the leaderboard.' },
+  {
+    num: '01',
+    title: 'Prepare the baseline',
+    desc: 'Clone the repository, install dependencies, and reproduce the reference score before making changes.',
+  },
+  {
+    num: '02',
+    title: 'Change the head',
+    desc: 'Tune width, depth, activation, normalization, or derived features to improve routing quality.',
+  },
+  {
+    num: '03',
+    title: 'Validate locally',
+    desc: 'Run the evaluation harness with a fixed seed so you can compare runs consistently.',
+  },
+  {
+    num: '04',
+    title: 'Submit the package',
+    desc: 'Package weights, config, results, and report for organizer review and leaderboard refresh.',
+  },
 ]
 
 export default function HowItWorks() {
   return (
-    <section className="py-24 px-6 bg-surface-700/50">
-      <div className="max-w-5xl mx-auto">
-        <motion.h2
-          className="text-3xl md:text-4xl font-bold text-center mb-16"
+    <section className="section-band">
+      <div className="section-shell">
+        <motion.div
+          className="max-w-2xl"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.5 }}
         >
-          How It Works
-        </motion.h2>
+          <p className="section-kicker">Process</p>
+          <h2 className="section-title mt-3">How it works</h2>
+          <p className="section-copy mt-4">
+            The competition is a closed-loop optimization problem. You change the head,
+            test it against the fixed benchmark, and keep only the changes that move the
+            score.
+          </p>
+        </motion.div>
 
-        <div className="grid md:grid-cols-4 gap-6">
+        <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {steps.map((step, i) => (
             <motion.div
               key={step.num}
-              className="glass rounded-2xl p-6 text-center hover:border-accent/40 transition-colors duration-300"
+              className="panel p-6"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-80px' }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
             >
-              <div className="w-12 h-12 rounded-full bg-accent/20 text-accent font-bold text-lg flex items-center justify-center mx-auto mb-4">
-                {step.num}
+              <div className="flex items-center justify-between">
+                <span className="rank-badge bg-accent/10 text-accent-light">{step.num}</span>
+                <span className="meta-label">Step {i + 1}</span>
               </div>
-              <h3 className="font-semibold mb-2">{step.title}</h3>
-              <p className="text-sm text-text-dim">{step.desc}</p>
+              <h3 className="mt-6 text-lg font-semibold text-text">{step.title}</h3>
+              <p className="mt-3 text-sm leading-6 text-text-dim">{step.desc}</p>
             </motion.div>
           ))}
         </div>

@@ -4,7 +4,6 @@ import { LEADERBOARD_DATA } from '../data/leaderboard'
 
 export default function LeaderboardTable() {
   const [search, setSearch] = useState('')
-  const [taskFilter, setTaskFilter] = useState('all')
 
   const filtered = useMemo(() => {
     return LEADERBOARD_DATA.filter((e) =>
@@ -13,34 +12,34 @@ export default function LeaderboardTable() {
   }, [search])
 
   return (
-    <div className="max-w-6xl mx-auto px-6">
-      <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between mb-8">
-        <div className="flex items-center gap-3">
-          <label className="text-sm text-text-dim">Task:</label>
-          <select
-            value={taskFilter}
-            onChange={(e) => setTaskFilter(e.target.value)}
-            className="bg-surface-700 border border-surface-500 rounded-lg px-3 py-2 text-sm text-text focus:outline-none focus:border-accent"
-          >
-            <option value="all">All Tasks (Avg)</option>
-            <option value="gsm8k">GSM8K</option>
-            <option value="mmlu">MMLU</option>
-            <option value="math">MATH</option>
-            <option value="humaneval">HumanEval</option>
-            <option value="bbh">BBH</option>
-          </select>
+    <div className="section-shell">
+      <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div className="max-w-2xl">
+          <p className="meta-label">Leaderboard</p>
+          <h2 className="mt-2 text-2xl font-semibold text-text">
+            Ranked by macro-average accuracy
+          </h2>
+          <p className="mt-2 text-sm text-text-dim">
+            {filtered.length} entries currently shown. Search narrows by team name.
+          </p>
         </div>
-        <input
-          type="text"
-          placeholder="Search team..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="bg-surface-700 border border-surface-500 rounded-lg px-4 py-2 text-sm text-text w-full sm:w-56 focus:outline-none focus:border-accent"
-        />
+        <div className="w-full max-w-md">
+          <label className="meta-label mb-2 block" htmlFor="leaderboard-search">
+            Search teams
+          </label>
+          <input
+            id="leaderboard-search"
+            type="text"
+            placeholder="Baseline, random routing, your team..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="w-full rounded-full border border-white/10 bg-white/5 px-4 py-3 text-sm text-text placeholder:text-text-dim/70 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+          />
+        </div>
       </div>
 
       <motion.div
-        className="glass rounded-2xl overflow-hidden"
+        className="table-shell"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
@@ -48,18 +47,18 @@ export default function LeaderboardTable() {
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-surface-500 text-text-dim text-xs uppercase tracking-wider">
-                <th className="text-left p-4 font-medium">Rank</th>
-                <th className="text-left p-4 font-medium">Team</th>
-                <th className="text-right p-4 font-medium">Accuracy</th>
-                <th className="text-right p-4 font-medium">GSM8K</th>
-                <th className="text-right p-4 font-medium">MMLU</th>
-                <th className="text-right p-4 font-medium">MATH</th>
-                <th className="text-right p-4 font-medium">HumanEval</th>
-                <th className="text-right p-4 font-medium">BBH</th>
-                <th className="text-right p-4 font-medium">Params</th>
-                <th className="text-right p-4 font-medium">Submitted</th>
-                <th className="text-center p-4 font-medium">Report</th>
+              <tr className="border-b border-white/10 bg-white/4 text-left text-xs uppercase tracking-[0.22em] text-text-dim">
+                <th className="p-4 font-medium">Rank</th>
+                <th className="p-4 font-medium">Team</th>
+                <th className="p-4 text-right font-medium">Accuracy</th>
+                <th className="p-4 text-right font-medium">GSM8K</th>
+                <th className="p-4 text-right font-medium">MMLU</th>
+                <th className="p-4 text-right font-medium">MATH</th>
+                <th className="p-4 text-right font-medium">HumanEval</th>
+                <th className="p-4 text-right font-medium">BBH</th>
+                <th className="p-4 text-right font-medium">Params</th>
+                <th className="p-4 text-right font-medium">Submitted</th>
+                <th className="p-4 text-center font-medium">Report</th>
               </tr>
             </thead>
             <tbody>
@@ -82,10 +81,12 @@ export default function LeaderboardTable() {
                   return (
                     <tr
                       key={entry.rank}
-                      className="border-b border-surface-500/50 last:border-0 hover:bg-surface-600/30 transition-colors"
+                      className="border-b border-white/8 last:border-0 transition-colors hover:bg-white/4"
                     >
-                      <td className={`p-4 font-bold ${rankClass}`}>{entry.rank}</td>
-                      <td className="p-4 font-medium">{entry.team}</td>
+                      <td className="p-4">
+                        <span className={`rank-badge ${rankClass} bg-white/5`}>{entry.rank}</span>
+                      </td>
+                      <td className="p-4 font-medium text-text">{entry.team}</td>
                       <td className="p-4 text-right font-mono">
                         {(entry.accuracy * 100).toFixed(1)}%
                       </td>
@@ -108,17 +109,25 @@ export default function LeaderboardTable() {
                         {entry.params.toLocaleString()}
                       </td>
                       <td className="p-4 text-right text-text-dim">
-                        {entry.submitted}
+                        {new Date(entry.submitted).toLocaleDateString('en-US', {
+                          month: 'short',
+                          day: 'numeric',
+                          year: 'numeric',
+                        })}
                       </td>
                       <td className="p-4 text-center">
-                        <a
-                          href={entry.report}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-accent hover:underline text-xs"
-                        >
-                          View
-                        </a>
+                        {entry.report === '#' ? (
+                          <span className="text-xs text-text-dim">Pending</span>
+                        ) : (
+                          <a
+                            href={entry.report}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-xs font-medium text-accent-light hover:text-accent-light/80"
+                          >
+                            View
+                          </a>
+                        )}
                       </td>
                     </tr>
                   )

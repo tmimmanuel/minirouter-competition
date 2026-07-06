@@ -26,31 +26,39 @@ const prizes = [
 
 export default function PrizesSection() {
   return (
-    <section className="py-24 px-6">
-      <div className="max-w-4xl mx-auto">
-        <motion.h2
-          className="text-3xl md:text-4xl font-bold text-center mb-16"
+    <section className="section-band">
+      <div className="section-shell">
+        <motion.div
+          className="max-w-2xl"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.5 }}
         >
-          Prizes
-        </motion.h2>
+          <p className="section-kicker">Awards</p>
+          <h2 className="section-title mt-3">Prizes</h2>
+          <p className="section-copy mt-4">
+            The leaderboard is ranked by macro-average accuracy. Fewer parameters break
+            ties, so compact heads still matter.
+          </p>
+        </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="mt-10 grid gap-4 md:grid-cols-3">
           {prizes.map((p, i) => (
             <motion.div
               key={p.place}
-              className={`rounded-2xl p-8 text-center glass border ${p.border} hover:scale-[1.02] transition-transform duration-300`}
+              className={`panel p-6 text-left border ${p.border}`}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-80px' }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
             >
-              <div className={`text-xl font-bold ${p.color} mb-2`}>{p.place}</div>
-              <div className={`text-4xl font-extrabold ${p.color} mb-3`}>{p.amount}</div>
-              <p className="text-sm text-text-dim">{p.desc}</p>
+              <div className="flex items-center justify-between">
+                <span className={`section-kicker ${p.color}`}>{p.place}</span>
+                <span className="meta-label">Cash prize</span>
+              </div>
+              <div className={`mt-5 text-4xl font-semibold ${p.color}`}>{p.amount}</div>
+              <p className="mt-4 text-sm leading-6 text-text-dim">{p.desc}</p>
             </motion.div>
           ))}
         </div>

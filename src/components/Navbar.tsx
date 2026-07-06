@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 const links = [
   { to: '/', label: 'Home' },
@@ -13,19 +13,32 @@ export default function Navbar() {
   const location = useLocation()
   const [mobileOpen, setMobileOpen] = useState(false)
 
+  useEffect(() => {
+    setMobileOpen(false)
+  }, [location.pathname])
+
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 glass-strong">
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        <Link to="/" className="text-lg font-bold tracking-tight">
-          MiniRouter<span className="text-accent"> Challenge</span>
+    <nav className="fixed inset-x-0 top-0 z-50 glass-strong">
+      <div className="section-shell h-16 flex items-center justify-between gap-4">
+        <Link to="/" className="flex items-center gap-3">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-sm font-semibold text-text">
+            MR
+          </span>
+          <span className="leading-tight">
+            <span className="block text-sm font-semibold text-text">MiniRouter</span>
+            <span className="block text-xs uppercase tracking-[0.22em] text-text-dim">
+              Challenge
+            </span>
+          </span>
         </Link>
 
         <button
-          className="md:hidden text-text-dim hover:text-text"
+          className="md:hidden button-quiet p-2"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle menu"
+          aria-expanded={mobileOpen}
         >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             {mobileOpen ? (
               <path d="M18 6L6 18M6 6l12 12" />
             ) : (
@@ -34,20 +47,21 @@ export default function Navbar() {
           </svg>
         </button>
 
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-2">
           {links.map((link) => (
             <Link
               key={link.to}
               to={link.to}
-              className={`text-sm font-medium transition-colors duration-200 ${
+              className={`rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 ${
                 location.pathname === link.to
-                  ? 'text-text'
-                  : 'text-text-dim hover:text-text'
+                  ? 'bg-white/8 text-text'
+                  : 'text-text-dim hover:bg-white/5 hover:text-text'
               }`}
             >
               {link.label}
             </Link>
           ))}
+          <span className="ml-2 ui-chip">Open 2026</span>
         </div>
       </div>
 
@@ -57,18 +71,18 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-t border-surface-500 overflow-hidden"
+            className="md:hidden border-t border-white/10 overflow-hidden"
           >
-            <div className="px-6 py-4 flex flex-col gap-4">
+            <div className="section-shell py-4 flex flex-col gap-2">
               {links.map((link) => (
                 <Link
                   key={link.to}
                   to={link.to}
                   onClick={() => setMobileOpen(false)}
-                  className={`text-sm font-medium transition-colors ${
+                  className={`rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
                     location.pathname === link.to
-                      ? 'text-text'
-                      : 'text-text-dim'
+                      ? 'bg-white/8 text-text'
+                      : 'text-text-dim hover:bg-white/5 hover:text-text'
                   }`}
                 >
                   {link.label}

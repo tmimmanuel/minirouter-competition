@@ -17,13 +17,13 @@ const sections = [
           (correct/incorrect).
         </p>
         <p className="font-semibold text-text mt-4">You may modify:</p>
-        <ul>
+        <ul className="list-disc space-y-2 pl-5">
           <li>Head architecture (width, depth, activation, normalization)</li>
           <li>Training hyperparameters (population size, sigma, elite ratio, budget)</li>
           <li>Input features derived from the encoder hidden state</li>
         </ul>
         <p className="font-semibold text-text mt-4">You may not modify:</p>
-        <ul>
+        <ul className="list-disc space-y-2 pl-5">
           <li>The 0.6B encoder (frozen)</li>
           <li>The three LLM pool models or their API</li>
           <li>The 120-question held-out evaluation set</li>
@@ -35,7 +35,7 @@ const sections = [
   {
     title: '3. Submission Requirements',
     body: (
-      <ul>
+      <ul className="list-disc space-y-2 pl-5">
         <li>
           <strong>Head weights</strong> in the standard{' '}
           <code className="text-accent">head_params.pt</code> format
@@ -70,21 +70,25 @@ export default function Rules() {
   return (
     <>
       <PageHeader title="Competition Rules" />
-      <section className="pb-24 px-6">
-        <div className="max-w-3xl mx-auto space-y-12">
-          {sections.map((s, i) => (
-            <motion.div
-              key={s.title}
-              className="glass rounded-2xl p-8"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
-              transition={{ duration: 0.4, delay: i * 0.05 }}
-            >
-              <h2 className="text-xl font-bold mb-4">{s.title}</h2>
-              <div className="text-text-dim leading-relaxed space-y-3">{s.body}</div>
-            </motion.div>
-          ))}
+      <section className="section-band pt-0">
+        <div className="section-shell">
+          <div className="max-w-4xl space-y-6">
+            {sections.map((s, i) => (
+              <motion.div
+                key={s.title}
+                className="panel p-7 md:p-8"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-80px' }}
+                transition={{ duration: 0.4, delay: i * 0.05 }}
+              >
+                <h2 className="text-xl font-semibold text-text">{s.title}</h2>
+                <div className="mt-4 space-y-3 text-text-dim leading-7">
+                  {s.body}
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </section>
     </>

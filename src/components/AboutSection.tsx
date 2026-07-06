@@ -2,36 +2,53 @@ import { motion } from 'framer-motion'
 
 export default function AboutSection() {
   return (
-    <section className="py-24 px-6">
-      <div className="max-w-3xl mx-auto">
-        <motion.h2
-          className="text-3xl md:text-4xl font-bold text-center mb-6"
+    <section className="section-band">
+      <div className="section-shell grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start">
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.5 }}
         >
-          What is this?
-        </motion.h2>
+          <p className="section-kicker">Overview</p>
+          <h2 className="section-title mt-3">What is MiniRouter?</h2>
+          <p className="section-copy mt-5">
+            MiniRouter is a compact routing system built around a frozen encoder and a
+            small trainable head. The head decides which model to call and which role to
+            assign to that model, then the benchmark suite scores the result.
+          </p>
+          <p className="section-copy mt-4">
+            The challenge is narrow by design: the encoder, model pool, evaluation set,
+            and reward function stay fixed. Your leverage is the head architecture,
+            training setup, and the features you derive from the encoder output.
+          </p>
+        </motion.div>
+
         <motion.div
-          className="space-y-6 text-text-dim leading-relaxed"
+          className="grid gap-4 sm:grid-cols-2"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.5, delay: 0.15 }}
+          transition={{ duration: 0.5, delay: 0.12 }}
         >
-          <p>
-            The <strong className="text-text">MiniRouter</strong> is a ~10K-parameter
-            neural head that decides <em className="text-text">which</em> LLM to call and
-            in <em className="text-text">what role</em> — Thinker, Worker, or Verifier.
-            It sits on top of a frozen 0.6B encoder and routes queries across a pool of
-            three open-source models. The head is trained by{' '}
-            <strong className="text-text">separable CMA-ES</strong>, a derivative-free
-            evolution strategy.
-          </p>
-          <p>
-            Your job: design a better head. Better accuracy on the benchmark suite wins.
-          </p>
+          {[
+            { label: 'Head budget', value: '~10K parameters' },
+            { label: 'Router inputs', value: '1024-dim hidden state' },
+            { label: 'Model pool', value: '3 open-source LLMs' },
+            { label: 'Training loop', value: 'Separable CMA-ES' },
+          ].map((item) => (
+            <div key={item.label} className="stat-card">
+              <div className="meta-label">{item.label}</div>
+              <div className="mt-3 text-lg font-semibold text-text">{item.value}</div>
+            </div>
+          ))}
+          <div className="sm:col-span-2 rounded-2xl border border-white/8 bg-white/4 p-5">
+            <div className="meta-label">Success criterion</div>
+            <div className="mt-3 text-base leading-7 text-text-dim">
+              Higher macro-average accuracy across the benchmark suite. If two submissions
+              tie, the smaller head wins.
+            </div>
+          </div>
         </motion.div>
       </div>
     </section>

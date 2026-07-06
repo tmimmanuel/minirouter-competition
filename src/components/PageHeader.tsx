@@ -3,29 +3,48 @@ import { motion } from 'framer-motion'
 interface PageHeaderProps {
   title: string
   subtitle?: string
+  eyebrow?: string
 }
 
-export default function PageHeader({ title, subtitle }: PageHeaderProps) {
+export default function PageHeader({
+  title,
+  subtitle,
+  eyebrow = 'MiniRouter Challenge',
+}: PageHeaderProps) {
   return (
-    <section className="pt-32 pb-16 px-6 text-center">
-      <motion.h1
-        className="text-4xl md:text-5xl font-bold mb-4"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-      >
-        {title}
-      </motion.h1>
-      {subtitle && (
+    <section className="section-band pt-28 md:pt-32 pb-14">
+      <div className="section-shell">
         <motion.p
-          className="text-text-dim max-w-xl mx-auto"
+          className="section-kicker"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
+          transition={{ duration: 0.5 }}
         >
-          {subtitle}
+          {eyebrow}
         </motion.p>
-      )}
+
+        <motion.h1
+          className="section-title mt-3 max-w-3xl"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.08 }}
+        >
+          {title}
+        </motion.h1>
+
+        {subtitle && (
+          <motion.p
+            className="section-copy mt-4 max-w-2xl"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.16 }}
+          >
+            {subtitle}
+          </motion.p>
+        )}
+
+        <div className="divider-line mt-8" />
+      </div>
     </section>
   )
 }
