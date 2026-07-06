@@ -11,7 +11,7 @@ const steps = [
         </p>
         <pre className="mt-4 overflow-x-auto rounded-2xl border border-white/8 bg-surface-900/80 p-4 text-sm font-mono text-text">
           <code>{`team-name_submission.tar.gz
-├── head_params.pt
+├── best_theta.npy
 ├── config.yaml
 ├── results.json
 └── report.pdf`}</code>
@@ -28,7 +28,7 @@ const steps = [
         </p>
         <pre className="mt-4 overflow-x-auto rounded-2xl border border-white/8 bg-surface-900/80 p-4 text-sm font-mono text-text">
           <code>{`python -m minirouter.eval \\
-  --head-checkpoint head_params.pt \\
+  --head-checkpoint best_theta.npy \\
   --config config.yaml \\
   --seed 42 \\
   --output results.json`}</code>

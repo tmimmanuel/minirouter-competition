@@ -2,9 +2,9 @@ import { motion } from 'framer-motion'
 
 const prizes = [
   {
-    place: '1st',
-    amount: 'All',
-    desc: 'The winner receives all SN74 MiniRouter repo emissions.',
+    place: 'King',
+    amount: 'All emissions',
+    desc: 'Daily evaluation chooses the king. The king receives all SN74 MiniRouter emissions.',
     color: 'text-gold',
     border: 'border-gold/30',
   },
@@ -24,8 +24,8 @@ export default function PrizesSection() {
           <p className="section-kicker">Awards</p>
           <h2 className="section-title mt-3">Prizes</h2>
           <p className="section-copy mt-4">
-            The leaderboard is ranked by macro-average accuracy. The top submission wins
-            all SN74 MiniRouter repo emissions.
+            The leaderboard is ranked by macro-average accuracy. Daily evaluation chooses
+            the king, and the king receives all SN74 MiniRouter emissions.
           </p>
         </motion.div>
 

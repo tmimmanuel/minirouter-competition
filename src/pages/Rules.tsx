@@ -4,7 +4,7 @@ import PageHeader from '../components/PageHeader'
 const sections = [
   {
     title: '1. Eligibility',
-    body: 'Open to everyone. Teams of up to 4 people allowed. Organizers are not eligible for prizes.',
+    body: 'Open to everyone. Organizers are not eligible for prizes.',
   },
   {
     title: '2. The Task',
@@ -38,7 +38,7 @@ const sections = [
       <ul className="list-disc space-y-2 pl-5">
         <li>
           <strong>Head weights</strong> in the standard{' '}
-          <code className="text-accent">head_params.pt</code> format
+          <code className="text-accent">best_theta.npy</code> format
         </li>
         <li>
           <strong>Config file</strong> describing architecture and training setup
@@ -54,15 +54,11 @@ const sections = [
   },
   {
     title: '4. Evaluation',
-    body: 'All submissions are re-evaluated by the organizers on a fixed GPU with a fixed random seed. The primary metric is macro-average accuracy across 5 benchmarks: GSM8K, MMLU, MATH, HumanEval, and BBH.',
+    body: 'All submissions are re-evaluated by the organizers on a fixed GPU with a fixed random seed. The primary metric is macro-average accuracy across 2 benchmarks: math and mmlu.',
   },
   {
     title: '5. Winners',
-    body: 'The winner is determined by the highest macro-average accuracy. In case of a tie, the submission with fewer head parameters wins. The winning submission receives all SN74 MiniRouter repo emissions. Prizes distributed within 30 days of competition close.',
-  },
-  {
-    title: '6. Submission Deadline',
-    body: 'Competition closes September 1, 2026, 23:59 UTC.',
+    body: 'The king is determined by the highest macro-average accuracy. In case of a tie, the submission with fewer head parameters wins. Daily evaluations choose the king, and the king receives all SN74 MiniRouter emissions.',
   },
 ]
 

@@ -5,7 +5,7 @@ import { LEADERBOARD_DATA } from '../data/leaderboard'
 const metrics = [
   { value: '10K', label: 'Head parameters' },
   { value: '3', label: 'LLM slots' },
-  { value: '5', label: 'Benchmarks' },
+  { value: '2', label: 'Benchmarks' },
   { value: '120', label: 'Eval questions' },
 ]
 
@@ -115,11 +115,11 @@ export default function Hero() {
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="rounded-xl border border-white/8 bg-white/4 p-4">
                 <div className="meta-label">Submission package</div>
-                <div className="mt-2 text-sm text-text">Weights, config, results, report</div>
+                <div className="mt-2 text-sm text-text">best_theta.npy, config, results, report</div>
               </div>
               <div className="rounded-xl border border-white/8 bg-white/4 p-4">
                 <div className="meta-label">Evaluation</div>
-                <div className="mt-2 text-sm text-text">GSM8K, MMLU, MATH, HumanEval, BBH</div>
+                <div className="mt-2 text-sm text-text">math, mmlu</div>
               </div>
             </div>
           </motion.aside>

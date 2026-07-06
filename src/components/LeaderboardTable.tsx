@@ -51,11 +51,8 @@ export default function LeaderboardTable() {
                 <th className="p-4 font-medium">Rank</th>
                 <th className="p-4 font-medium">Team</th>
                 <th className="p-4 text-right font-medium">Accuracy</th>
-                <th className="p-4 text-right font-medium">GSM8K</th>
+                <th className="p-4 text-right font-medium">Math</th>
                 <th className="p-4 text-right font-medium">MMLU</th>
-                <th className="p-4 text-right font-medium">MATH</th>
-                <th className="p-4 text-right font-medium">HumanEval</th>
-                <th className="p-4 text-right font-medium">BBH</th>
                 <th className="p-4 text-right font-medium">Params</th>
                 <th className="p-4 text-right font-medium">Submitted</th>
                 <th className="p-4 text-center font-medium">Report</th>
@@ -64,7 +61,7 @@ export default function LeaderboardTable() {
             <tbody>
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={11} className="p-8 text-center text-text-dim">
+                  <td colSpan={8} className="p-8 text-center text-text-dim">
                     No entries found
                   </td>
                 </tr>
@@ -91,19 +88,10 @@ export default function LeaderboardTable() {
                         {(entry.accuracy * 100).toFixed(1)}%
                       </td>
                       <td className="p-4 text-right font-mono text-text-dim">
-                        {(entry.gsm8k * 100).toFixed(1)}%
-                      </td>
-                      <td className="p-4 text-right font-mono text-text-dim">
-                        {(entry.mmlu * 100).toFixed(1)}%
-                      </td>
-                      <td className="p-4 text-right font-mono text-text-dim">
                         {(entry.math * 100).toFixed(1)}%
                       </td>
                       <td className="p-4 text-right font-mono text-text-dim">
-                        {(entry.humaneval * 100).toFixed(1)}%
-                      </td>
-                      <td className="p-4 text-right font-mono text-text-dim">
-                        {(entry.bbh * 100).toFixed(1)}%
+                        {(entry.mmlu * 100).toFixed(1)}%
                       </td>
                       <td className="p-4 text-right font-mono text-text-dim">
                         {entry.params.toLocaleString()}
