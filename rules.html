@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rules — MiniRouter Challenge</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="logo">MiniRouter<span class="logo-accent"> Challenge</span></a>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="rules.html" class="active">Rules</a>
+        <a href="submit.html">Submit</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="section page-header">
+    <div class="container">
+      <h1 class="section-title">Competition Rules</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container rules-content">
+
+      <h2>1. Eligibility</h2>
+      <p>Open to everyone. Teams of up to 4 people allowed. Organizers are not eligible for prizes.</p>
+
+      <h2>2. The Task</h2>
+      <p>
+        Optimize the <strong>routing head</strong> of MiniRouter — the ~10K-parameter MLP that maps
+        the encoder's 1024-dim hidden state to a routing decision (model slot × role).
+        The head is trained with separable CMA-ES against a binary reward (correct/incorrect).
+      </p>
+      <p>You may modify:</p>
+      <ul>
+        <li>Head architecture (width, depth, activation, normalization)</li>
+        <li>Training hyperparameters (population size, sigma, elite ratio, budget)</li>
+        <li>Input features derived from the encoder hidden state</li>
+      </ul>
+      <p>You may <strong>not</strong> modify:</p>
+      <ul>
+        <li>The 0.6B encoder (frozen)</li>
+        <li>The three LLM pool models or their API</li>
+        <li>The 120-question held-out evaluation set</li>
+        <li>The reward function (binary correct/incorrect)</li>
+      </ul>
+
+      <h2>3. Submission Requirements</h2>
+      <ul>
+        <li><strong>Head weights</strong> in the standard <code>head_params.pt</code> format</li>
+        <li><strong>Config file</strong> describing architecture and training setup</li>
+        <li><strong>Results JSON</strong> with per-task accuracy scores</li>
+        <li><strong>Brief report</strong> (max 2 pages) describing approach</li>
+      </ul>
+
+      <h2>4. Evaluation</h2>
+      <p>
+        All submissions are re-evaluated by the organizers on a fixed GPU with a fixed random seed.
+        The primary metric is <strong>macro-average accuracy</strong> across 5 benchmarks:
+        GSM8K, MMLU, MATH, HumanEval, and BBH.
+      </p>
+
+      <h2>5. Winners</h2>
+      <p>
+        Winners are determined by the highest macro-average accuracy. In case of a tie,
+        the submission with fewer head parameters wins. Prizes distributed within 30 days
+        of competition close.
+      </p>
+
+      <h2>6. Submission Deadline</h2>
+      <p>Competition closes <strong>September 1, 2026, 23:59 UTC</strong>.</p>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 MiniRouter Challenge</p>
+      <p>Built on <a href="https://arxiv.org/abs/2512.04695" target="_blank">TRINITY</a> &middot; Powered by open-source LLMs</p>
+    </div>
+  </footer>
+</body>
+</html>
