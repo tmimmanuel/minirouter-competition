@@ -3,53 +3,68 @@ import PageHeader from '../components/PageHeader'
 
 const steps = [
   {
-    title: '1. Prepare the package',
+    title: '1. Work in your branch',
     content: (
       <>
         <p className="text-text-dim">
-          Bundle the required files into a single archive with a clear team name.
+          Create a dedicated branch using the required prefix and keep your submission
+          isolated there.
         </p>
         <pre className="mt-4 overflow-x-auto rounded-2xl border border-white/8 bg-surface-900/80 p-4 text-sm font-mono text-text">
-          <code>{`team-name_submission.tar.gz
+          <code>{`git checkout main
+git pull upstream main
+git checkout -b sn74-your-name`}</code>
+        </pre>
+      </>
+    ),
+  },
+  {
+    title: '2. Add the model bundle',
+    content: (
+      <>
+        <p className="text-text-dim">
+          Put the trained model and metadata in `submissions/final_model/`, then run the
+          local eval command before opening the PR.
+        </p>
+        <pre className="mt-4 overflow-x-auto rounded-2xl border border-white/8 bg-surface-900/80 p-4 text-sm font-mono text-text">
+          <code>{`mkdir -p submissions/final_model
+cp experiments/math500/<run-name>/best_theta.npy submissions/final_model/
+cp experiments/math500/<run-name>/summary.json submissions/final_model/
+cp experiments/math500/<run-name>/history.json submissions/final_model/  # optional
+
+python -m trinity.eval \\
+  --benchmark math500 \\
+  --theta submissions/final_model/best_theta.npy \\
+  --provider openrouter \\
+  --models configs/models.openrouter.yaml \\
+  --device cpu \\
+  --dtype float32 \\
+  --out submissions/final_model/eval.json
+
+submissions/final_model/
 ├── best_theta.npy
-├── config.yaml
-├── results.json
-└── report.pdf`}</code>
+├── summary.json
+├── history.json  # optional
+└── eval.json     # optional`}</code>
         </pre>
       </>
     ),
   },
   {
-    title: '2. Validate locally',
-    content: (
-      <>
-        <p className="text-text-dim">
-          Re-run the official evaluation harness with a fixed seed before you submit.
-        </p>
-        <pre className="mt-4 overflow-x-auto rounded-2xl border border-white/8 bg-surface-900/80 p-4 text-sm font-mono text-text">
-          <code>{`python -m minirouter.eval \\
-  --head-checkpoint best_theta.npy \\
-  --config config.yaml \\
-  --seed 42 \\
-  --output results.json`}</code>
-        </pre>
-      </>
-    ),
-  },
-  {
-    title: '3. Deliver through the official channel',
+    title: '3. Open the PR',
     content: (
       <div className="space-y-4">
         <p className="text-text-dim">
-          This GitHub Pages site is informational only. Final submissions should use the
-          competition backend or organizer-provided upload endpoint when it is available.
+          Push your branch to your fork and open a pull request from that branch to the
+          upstream repo, or to the assigned integration branch if the competition server
+          requires one.
         </p>
         <div className="grid gap-3 sm:grid-cols-2">
           {[
-            'Keep the report to two pages max',
-            'Include your team name in every file',
-            'Verify the archive opens cleanly',
-            'Retain the raw evaluation outputs',
+            'Include best_theta.npy in the PR',
+            'Keep summary.json with the run',
+            'Add history.json and eval.json if available',
+            'Use a clear branch name and PR title',
           ].map((item) => (
             <div key={item} className="rounded-2xl border border-white/8 bg-white/4 p-4 text-sm text-text">
               {item}
@@ -66,7 +81,7 @@ export default function Submit() {
     <>
       <PageHeader
         title="Submit Your Entry"
-        subtitle="Package the head, config, results, and report, then deliver them through the official competition channel."
+        subtitle="Work in a dedicated branch, include the trained model bundle, and submit it through a pull request."
       />
       <section className="section-band pt-0">
         <div className="section-shell">
