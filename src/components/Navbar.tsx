@@ -21,9 +21,11 @@ export default function Navbar() {
     <nav className="fixed inset-x-0 top-0 z-50 glass-strong">
       <div className="section-shell h-16 flex items-center justify-between gap-4">
         <Link to="/" className="flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-sm font-semibold text-text">
-            MR
-          </span>
+          <img
+            src="/mini-router.jpg"
+            alt="MiniRouter logo"
+            className="h-9 w-9 rounded-xl border border-white/10 bg-white/5 object-cover"
+          />
           <span className="leading-tight">
             <span className="block text-sm font-semibold text-text">MiniRouter</span>
             <span className="block text-xs uppercase tracking-[0.22em] text-text-dim">
